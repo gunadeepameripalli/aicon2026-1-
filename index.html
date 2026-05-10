@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AICON 2025 — AI Summit | August 29–30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #030712;
+  --bg2: #0a0f1e;
+  --bg3: #0d1526;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(99,179,237,0.3);
+  --text: #f0f4ff;
+  --text2: #8ba3c7;
+  --text3: #5a7a9f;
+  --accent: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #06d6a0;
+  --accent4: #ff6b6b;
+  --gold: #ffd700;
+  --glow: rgba(0,212,255,0.15);
+  --glow2: rgba(124,58,237,0.15);
+  --nav-h: 72px;
+  --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg: #f0f4ff;
+  --bg2: #e8eeff;
+  --bg3: #dde5f7;
+  --surface: rgba(0,0,0,0.04);
+  --surface2: rgba(0,0,0,0.07);
+  --border: rgba(0,0,0,0.1);
+  --border2: rgba(0,100,200,0.3);
+  --text: #0a0f1e;
+  --text2: #2d4a6e;
+  --text3: #5a7a9f;
+  --glow: rgba(0,100,200,0.08);
+  --glow2: rgba(100,0,200,0.08);
+}
+
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.5s,color 0.5s}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+/* ===== NOISE OVERLAY ===== */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(3,7,18,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  transition:background 0.5s;
+}
+[data-theme="light"] nav{background:rgba(240,244,255,0.8)}
+.nav-logo{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.5rem;
+  letter-spacing:2px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-logo-icon{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:900;color:#fff;
+  -webkit-text-fill-color:#fff;
+  box-shadow:0 0 20px var(--glow);
+  animation:pulse-logo 3s ease-in-out infinite;
+}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 20px var(--glow)}50%{box-shadow:0 0 40px rgba(0,212,255,0.4)}}
+
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{
+  font-size:0.88rem;font-weight:500;color:var(--text2);
+  transition:color var(--transition);letter-spacing:0.5px;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--accent);transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:12px}
+
+/* Theme toggle */
+.theme-toggle{
+  width:52px;height:28px;border-radius:14px;
+  background:var(--surface2);border:1px solid var(--border);
+  position:relative;transition:all 0.3s;
+  display:flex;align-items:center;padding:2px;
+}
+.theme-toggle-ball{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  display:flex;align-items:center;justify-content:center;font-size:10px;
+}
+[data-theme="light"] .theme-toggle-ball{transform:translateX(24px)}
+.btn-register{
+  padding:9px 22px;border-radius:50px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:600;font-size:0.85rem;
+  box-shadow:0 4px 15px var(--glow);
+  transition:all var(--transition);letter-spacing:0.5px;
+}
+.btn-register:hover{transform:translateY(-2px);box-shadow:0 8px 25px var(--glow)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--text);transition:all 0.3s;border-radius:2px}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:var(--nav-h) 5% 0;
+  flex-direction:column;
+}
+/* Animated BG grid */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.06) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:grid-move 20s linear infinite;
+}
+@keyframes grid-move{0%{transform:perspective(800px) rotateX(15deg) translateY(0)}100%{transform:perspective(800px) rotateX(15deg) translateY(60px)}}
+[data-theme="light"] .hero-grid{background-image:linear-gradient(rgba(0,100,200,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,100,200,0.08) 1px,transparent 1px)}
+
+.hero-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orb-float 8s ease-in-out infinite}
+.orb1{width:400px;height:400px;background:rgba(0,212,255,0.12);top:10%;left:-10%;animation-delay:0s}
+.orb2{width:350px;height:350px;background:rgba(124,58,237,0.12);bottom:10%;right:-5%;animation-delay:-3s}
+.orb3{width:250px;height:250px;background:rgba(6,214,160,0.08);top:50%;left:50%;animation-delay:-5s}
+@keyframes orb-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
+
+.hero-content{
+  text-align:center;z-index:2;position:relative;
+  max-width:900px;
+  animation:fade-up 1s ease both;
+}
+@keyframes fade-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;border-radius:50px;
+  background:var(--surface);border:1px solid var(--border2);
+  font-size:0.8rem;font-weight:600;color:var(--accent);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:2rem;animation:fade-up 1s 0.1s ease both;
+}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(3rem,10vw,7rem);
+  font-weight:900;line-height:0.95;letter-spacing:-2px;
+  margin-bottom:1rem;animation:fade-up 1s 0.2s ease both;
+}
+.hero-title .line1{
+  background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.hero-title .line2{
+  background:linear-gradient(135deg,var(--accent2),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;font-size:0.6em;letter-spacing:4px;margin-top:0.3em;
+  font-weight:600;
+}
+.hero-subtitle{
+  font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text2);
+  max-width:600px;margin:0 auto 0.5rem;line-height:1.7;
+  animation:fade-up 1s 0.3s ease both;
+}
+.hero-date{
+  font-family:'Orbitron',sans-serif;font-size:0.95rem;
+  color:var(--gold);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:2.5rem;animation:fade-up 1s 0.35s ease both;
+}
+.hero-ctas{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  flex-wrap:wrap;animation:fade-up 1s 0.45s ease both;margin-bottom:3rem;
+}
+.btn-primary{
+  padding:14px 36px;border-radius:50px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:700;font-size:1rem;letter-spacing:0.5px;
+  box-shadow:0 8px 30px rgba(0,212,255,0.3);
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(0,212,255,0.4)}
+.btn-primary:hover::before{opacity:1}
+.btn-secondary{
+  padding:14px 36px;border-radius:50px;
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--text);font-weight:600;font-size:1rem;
+  transition:all 0.3s;
+}
+.btn-secondary:hover{background:var(--surface2);transform:translateY(-3px);border-color:var(--accent)}
+
+/* GLOBE */
+.globe-wrapper{
+  position:relative;width:280px;height:280px;
+  margin:0 auto 2rem;animation:fade-up 1s 0.5s ease both;
+}
+.globe-canvas{border-radius:50%;cursor:grab}
+.globe-canvas:active{cursor:grabbing}
+.globe-ring{
+  position:absolute;inset:-20px;border-radius:50%;
+  border:1px solid rgba(0,212,255,0.2);
+  animation:ring-spin 10s linear infinite;
+}
+.globe-ring2{
+  position:absolute;inset:-40px;border-radius:50%;
+  border:1px solid rgba(124,58,237,0.15);
+  animation:ring-spin 15s linear infinite reverse;
+}
+.globe-ring3{
+  position:absolute;inset:-60px;border-radius:50%;
+  border:1px dashed rgba(0,212,255,0.08);
+  animation:ring-spin 25s linear infinite;
+}
+@keyframes ring-spin{from{transform:rotateX(75deg) rotate(0deg)}to{transform:rotateX(75deg) rotate(360deg)}}
+.globe-dot{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--text3);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;
+  animation:fade-up 1s 1s ease both;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--accent),transparent);
+  animation:scroll-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-anim{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.3}}
+
+/* ===== STATS BAR ===== */
+.stats-bar{
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:2rem 5%;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto;
+}
+.stat-item{
+  text-align:center;padding:1.5rem;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.stat-label{font-size:0.82rem;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* ===== SECTIONS ===== */
+section{padding:7rem 5%;position:relative}
+.section-label{
+  font-size:0.78rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:800;line-height:1.1;margin-bottom:1.5rem;
+}
+.section-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-desc{font-size:1.05rem;color:var(--text2);line-height:1.8;max-width:600px}
+
+/* ===== AI SHOWCASE ===== */
+.ai-showcase{background:var(--bg2)}
+.ai-showcase-inner{max-width:1200px;margin:0 auto}
+.ai-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:4rem;
+}
+.ai-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+  transition:all 0.4s;position:relative;overflow:hidden;
+  cursor:default;
+}
+.ai-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--glow),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.ai-card:hover{transform:translateY(-8px);border-color:var(--border2);box-shadow:0 20px 60px var(--glow)}
+.ai-card:hover::before{opacity:1}
+.ai-icon{
+  font-size:2.5rem;margin-bottom:1.2rem;
+  display:block;animation:float-icon 3s ease-in-out infinite;
+}
+@keyframes float-icon{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ai-card:nth-child(2) .ai-icon{animation-delay:-1s}
+.ai-card:nth-child(3) .ai-icon{animation-delay:-2s}
+.ai-card h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.7rem}
+.ai-card p{font-size:0.9rem;color:var(--text2);line-height:1.7}
+.ai-card-tag{
+  display:inline-block;margin-top:1rem;
+  padding:4px 12px;border-radius:50px;
+  background:var(--glow);border:1px solid var(--border2);
+  font-size:0.75rem;color:var(--accent);font-weight:600;letter-spacing:1px;
+}
+
+/* Neural net animation */
+.neural-net{
+  position:absolute;top:0;right:0;width:200px;height:200px;opacity:0.05;
+}
+
+/* ===== ITINERARY ===== */
+.itinerary{max-width:1100px;margin:0 auto}
+.day-tabs{
+  display:flex;gap:1rem;margin-bottom:3rem;flex-wrap:wrap;
+}
+.day-tab{
+  padding:12px 28px;border-radius:50px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text2);font-weight:600;font-size:0.9rem;
+  transition:all 0.3s;cursor:pointer;
+}
+.day-tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border-color:transparent;
+  box-shadow:0 8px 25px var(--glow);
+}
+.day-content{display:none}
+.day-content.active{display:block;animation:fade-in 0.5s ease}
+@keyframes fade-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent);
+}
+.t-item{
+  position:relative;padding:0 0 2.5rem 2rem;
+}
+.t-item::before{
+  content:'';position:absolute;left:-5px;top:6px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 15px var(--accent);
+  border:2px solid var(--bg);
+}
+.t-item.special::before{background:var(--gold);box-shadow:0 0 15px var(--gold)}
+.t-time{
+  font-family:'Orbitron',sans-serif;font-size:0.78rem;
+  color:var(--accent);letter-spacing:1px;margin-bottom:0.4rem;
+}
+.t-item.special .t-time{color:var(--gold)}
+.t-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem}
+.t-desc{font-size:0.9rem;color:var(--text2);line-height:1.6}
+.t-speaker{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:0.5rem;padding:4px 12px;border-radius:50px;
+  background:var(--surface2);font-size:0.8rem;color:var(--text2);border:1px solid var(--border);
+}
+.t-badge{
+  display:inline-block;padding:2px 10px;border-radius:50px;
+  font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  background:rgba(255,215,0,0.15);color:var(--gold);border:1px solid rgba(255,215,0,0.3);
+  margin-left:8px;
+}
+
+/* ===== SPEAKERS ===== */
+.speakers-section{background:var(--bg2)}
+.speakers-inner{max-width:1100px;margin:0 auto}
+.speakers-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1.5rem;margin-top:4rem;
+}
+.speaker-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem 1.5rem;
+  text-align:center;transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.speaker-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent,var(--glow));
+  opacity:0;transition:opacity 0.4s;
+}
+.speaker-card:hover{transform:translateY(-8px);border-color:var(--border2);box-shadow:0 20px 60px var(--glow)}
+.speaker-card:hover::after{opacity:1}
+.speaker-avatar{
+  width:90px;height:90px;border-radius:50%;margin:0 auto 1rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:900;color:#fff;
+  position:relative;border:3px solid var(--border2);
+}
+.speaker-avatar::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid transparent;
+  background:linear-gradient(135deg,var(--accent),var(--accent2)) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;mask-composite:exclude;
+  animation:avatar-spin 4s linear infinite;
+}
+@keyframes avatar-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.speaker-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.3rem}
+.speaker-role{font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:0.3rem}
+.speaker-org{font-size:0.8rem;color:var(--text3)}
+.govt-badge{
+  display:inline-block;margin-top:0.7rem;
+  padding:3px 10px;border-radius:50px;
+  background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);
+  font-size:0.7rem;color:var(--gold);font-weight:700;letter-spacing:1px;
+}
+
+/* ===== EDUCATION ===== */
+.education-inner{max-width:1100px;margin:0 auto}
+.edu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  align-items:center;margin-top:4rem;
+}
+.edu-visual{
+  position:relative;height:400px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.edu-anim{
+  width:200px;height:200px;position:relative;
+}
+.edu-ring{
+  position:absolute;border-radius:50%;border:2px solid;
+  animation:edu-spin 4s linear infinite;
+}
+.edu-ring:nth-child(1){inset:0;border-color:rgba(0,212,255,0.4)}
+.edu-ring:nth-child(2){inset:20px;border-color:rgba(124,58,237,0.4);animation-duration:6s;animation-direction:reverse}
+.edu-ring:nth-child(3){inset:40px;border-color:rgba(6,214,160,0.4);animation-duration:8s}
+.edu-center{
+  position:absolute;inset:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+}
+@keyframes edu-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.edu-features{display:flex;flex-direction:column;gap:1.5rem}
+.edu-feature{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:1.2rem;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);
+  transition:all 0.3s;
+}
+.edu-feature:hover{border-color:var(--border2);transform:translateX(6px)}
+.edu-feature-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px}
+.edu-feature h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.3rem}
+.edu-feature p{font-size:0.88rem;color:var(--text2);line-height:1.6}
+
+/* ===== VENUE ===== */
+.venue-section{background:var(--bg2)}
+.venue-inner{max-width:1100px;margin:0 auto}
+.venue-card{
+  margin-top:4rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:24px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.venue-map{
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  min-height:350px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.venue-map-inner{text-align:center;z-index:2;position:relative}
+.venue-map-icon{font-size:4rem;animation:float-icon 3s ease-in-out infinite}
+.venue-map-loc{font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--accent);letter-spacing:2px;margin-top:1rem}
+.map-dot{
+  position:absolute;width:12px;height:12px;border-radius:50%;
+  background:var(--accent4);box-shadow:0 0 20px var(--accent4);
+  animation:map-pulse 2s ease-in-out infinite;
+}
+@keyframes map-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.venue-info{padding:3rem}
+.venue-info h3{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:1rem}
+.venue-detail{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1rem 0;border-bottom:1px solid var(--border);
+}
+.venue-detail:last-of-type{border-bottom:none}
+.venue-detail-icon{font-size:1.3rem;flex-shrink:0}
+.venue-detail-text h5{font-weight:600;margin-bottom:0.2rem}
+.venue-detail-text p{font-size:0.88rem;color:var(--text2)}
+
+/* ===== REGISTRATION ===== */
+.registration-inner{max-width:800px;margin:0 auto;text-align:center}
+.reg-form-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:3rem;margin-top:3rem;
+  position:relative;overflow:hidden;
+}
+.reg-form-card::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:6px;text-align:left}
+.form-group label{font-size:0.82rem;font-weight:600;color:var(--text2);letter-spacing:0.5px}
+.form-group input,.form-group select{
+  padding:12px 16px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);font-size:0.92rem;font-family:'DM Sans',sans-serif;
+  transition:all 0.3s;
+}
+.form-group input:focus,.form-group select:focus{
+  outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(0,212,255,0.1);
+}
+.form-group select option{background:var(--bg2)}
+.form-full{grid-column:1/-1}
+.btn-submit{
+  width:100%;padding:16px;border-radius:50px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:700;font-size:1rem;letter-spacing:0.5px;
+  box-shadow:0 8px 30px var(--glow);transition:all 0.3s;
+  margin-top:0.5rem;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 15px 40px var(--glow)}
+.ticket-types{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.ticket-type{
+  padding:1.2rem;border-radius:12px;
+  background:var(--surface2);border:2px solid var(--border);
+  cursor:pointer;transition:all 0.3s;text-align:center;
+}
+.ticket-type.selected,.ticket-type:hover{border-color:var(--accent);background:var(--glow)}
+.ticket-price{
+  font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:900;
+  color:var(--accent);display:block;margin-bottom:0.3rem;
+}
+.ticket-name{font-size:0.85rem;font-weight:600;margin-bottom:0.2rem}
+.ticket-perks{font-size:0.75rem;color:var(--text3)}
+
+/* QR Success modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);
+  z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.active{display:flex;animation:fade-in 0.3s ease}
+.modal-box{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:24px;padding:3rem;max-width:500px;width:100%;
+  text-align:center;animation:modal-in 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+@keyframes modal-in{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-box h2{font-family:'Orbitron',sans-serif;font-size:1.5rem;margin-bottom:1rem;color:var(--accent3)}
+.qr-container{margin:1.5rem auto;width:200px;height:200px;padding:1rem;background:#fff;border-radius:16px}
+.modal-close{
+  margin-top:1.5rem;padding:10px 28px;border-radius:50px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);font-weight:600;cursor:pointer;transition:all 0.3s;
+}
+.modal-close:hover{border-color:var(--accent)}
+
+/* ===== ADMIN ===== */
+.admin-section{background:var(--bg3)}
+.admin-inner{max-width:1000px;margin:0 auto}
+.admin-gate{
+  margin-top:3rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:24px;
+  padding:3rem;max-width:450px;margin:3rem auto 0;
+}
+.admin-gate h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:2rem}
+.admin-panel{display:none;margin-top:2rem}
+.admin-panel.active{display:block;animation:fade-in 0.5s ease}
+.admin-tabs{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.admin-tab{
+  flex:1;padding:10px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);font-weight:600;font-size:0.88rem;
+  cursor:pointer;transition:all 0.3s;text-align:center;
+}
+.admin-tab.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border-color:transparent;
+}
+.admin-content{display:none}
+.admin-content.active{display:block;animation:fade-in 0.3s ease}
+#scanner-wrap{position:relative;border-radius:16px;overflow:hidden;background:#000;max-width:450px;margin:0 auto}
+#scanner-video{width:100%;border-radius:16px}
+.scanner-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.scan-frame{
+  width:200px;height:200px;border-radius:16px;
+  border:3px solid var(--accent);
+  box-shadow:0 0 0 2000px rgba(0,0,0,0.5);
+  animation:scan-pulse 2s ease-in-out infinite;
+}
+@keyframes scan-pulse{0%,100%{border-color:var(--accent);box-shadow:0 0 20px var(--accent),0 0 0 2000px rgba(0,0,0,0.5)}50%{border-color:var(--accent3);box-shadow:0 0 20px var(--accent3),0 0 0 2000px rgba(0,0,0,0.5)}}
+.scan-line{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:190px;height:2px;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+  animation:scan-line 2s ease-in-out infinite;
+}
+@keyframes scan-line{0%{top:calc(50% - 90px)}100%{top:calc(50% + 90px)}}
+.attendee-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:16px;padding:2rem;margin-top:1.5rem;
+}
+.attendee-card h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:1rem;color:var(--accent3)}
+.att-row{display:flex;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+.att-row:last-child{border-bottom:none}
+.att-label{color:var(--text3);font-weight:500}
+.att-value{color:var(--text);font-weight:600}
+.check-btn{
+  width:100%;padding:14px;border-radius:50px;margin-top:1.5rem;
+  background:linear-gradient(135deg,var(--accent3),#0a9b72);
+  color:#fff;font-weight:700;font-size:1rem;cursor:pointer;
+  transition:all 0.3s;border:none;
+}
+.check-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(6,214,160,0.3)}
+.attendees-list{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:0.88rem}
+th{
+  padding:12px 16px;text-align:left;
+  background:var(--surface2);color:var(--text2);
+  font-weight:600;letter-spacing:0.5px;
+}
+td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+tr:hover td{background:var(--surface)}
+.status-badge{
+  display:inline-block;padding:3px 10px;border-radius:50px;
+  font-size:0.75rem;font-weight:700;
+}
+.status-checked{background:rgba(6,214,160,0.15);color:var(--accent3)}
+.status-pending{background:rgba(255,107,107,0.15);color:var(--accent4)}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg3);border-top:1px solid var(--border);
+  padding:4rem 5% 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;max-width:1100px;margin:0 auto 3rem;
+}
+.footer-brand{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:2px;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-desc{font-size:0.88rem;color:var(--text3);line-height:1.7;margin-bottom:1.5rem}
+.social-links{display:flex;gap:0.8rem}
+.social-link{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:all 0.3s;
+}
+.social-link:hover{background:var(--glow);border-color:var(--border2);transform:translateY(-3px)}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.2rem;font-size:0.95rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.footer-col ul li a{font-size:0.88rem;color:var(--text3);transition:color 0.3s}
+.footer-col ul li a:hover{color:var(--accent)}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  padding-top:2rem;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.82rem;color:var(--text3);flex-wrap:wrap;gap:1rem;
+}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--text3);transition:color 0.3s}
+.footer-links a:hover{color:var(--accent)}
+
+/* Animated AI particles */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,var(--accent),transparent);
+  animation:particle-float linear infinite;
+  opacity:0;
+}
+@keyframes particle-float{
+  0%{opacity:0;transform:translateY(100%) scale(0)}
+  10%{opacity:0.6}
+  90%{opacity:0.4}
+  100%{opacity:0;transform:translateY(-100vh) scale(1.5)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .ai-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+  .venue-card{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .ticket-types{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:var(--nav-h);left:0;right:0;
+    background:rgba(3,7,18,0.97);
+    padding:2rem;gap:1.5rem;z-index:999;
+    border-bottom:1px solid var(--border);
+  }
+  [data-theme="light"] .nav-links.open{background:rgba(240,244,255,0.97)}
+  .ai-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-primary,.btn-secondary{width:100%;max-width:300px;text-align:center}
+  section{padding:4rem 5%}
+}
+
+/* Floating AI labels */
+.ai-float-label{
+  position:absolute;padding:6px 14px;border-radius:50px;
+  background:var(--surface);border:1px solid var(--border2);
+  font-size:0.78rem;font-weight:600;color:var(--accent);
+  white-space:nowrap;
+  animation:label-float 6s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes label-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ===== NEURAL ANIMATION SECTION ===== */
+.neural-section{
+  padding:5rem 5%;background:var(--bg2);overflow:hidden;position:relative;
+}
+#neural-canvas{width:100%;height:350px;display:block}
+
+/* Countdown */
+.countdown-section{background:var(--bg3);padding:4rem 5%;text-align:center}
+.countdown-inner{max-width:700px;margin:0 auto}
+.countdown-title{font-family:'Orbitron',sans-serif;font-size:1rem;letter-spacing:4px;color:var(--accent);text-transform:uppercase;margin-bottom:2rem}
+.countdown-grid{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.count-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem 2rem;min-width:100px;
+}
+.count-num{
+  font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:900;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;
+}
+.count-label{font-size:0.75rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:0.5rem}
+
+/* Glitch effect for AICON title */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{
+  content:attr(data-text);position:absolute;inset:0;
+  background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.glitch::before{animation:glitch1 3s infinite;clip-path:polygon(0 0,100% 0,100% 33%,0 33%)}
+.glitch::after{animation:glitch2 3s infinite;clip-path:polygon(0 67%,100% 67%,100% 100%,0 100%)}
+@keyframes glitch1{0%,90%,100%{transform:translate(0)}91%{transform:translate(-3px,-1px)}93%{transform:translate(3px,1px)}95%{transform:translate(-3px,0)}}
+@keyframes glitch2{0%,90%,100%{transform:translate(0)}91%{transform:translate(3px,1px)}93%{transform:translate(-3px,-1px)}95%{transform:translate(3px,0)}}
+
+/* Partners / Sponsors */
+.partners-bar{
+  padding:3rem 5%;background:var(--bg2);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.partners-inner{max-width:1100px;margin:0 auto}
+.partners-label{text-align:center;font-size:0.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:2rem}
+.partners-scroll{
+  display:flex;gap:3rem;overflow:hidden;
+}
+.partners-track{
+  display:flex;gap:3rem;animation:scroll-left 20s linear infinite;
+  white-space:nowrap;
+}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.partner-item{
+  padding:12px 28px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;
+  color:var(--text2);letter-spacing:1px;white-space:nowrap;
+  transition:all 0.3s;
+}
+.partner-item:hover{border-color:var(--border2);color:var(--accent)}
+
+/* Sticky cta bar */
+.sticky-cta{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-weight:700;font-size:0.88rem;
+  padding:14px 24px;border-radius:50px;
+  box-shadow:0 8px 30px rgba(0,212,255,0.4);
+  animation:bounce-in 1s 2s both;
+  display:flex;align-items:center;gap:8px;
+}
+@keyframes bounce-in{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+.sticky-cta:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(0,212,255,0.5)}
+
+/* Tooltip */
+.tooltip{position:relative}
+.tooltip-text{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--bg);border:1px solid var(--border2);color:var(--text);
+  padding:6px 14px;border-radius:8px;font-size:0.78rem;white-space:nowrap;z-index:100;
+}
+.tooltip:hover .tooltip-text{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">AI</div>
+    AICON
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#speakers">Speakers</a>
+    <a href="#education">Education</a>
+    <a href="#venue">Venue</a>
+    <a href="#register">Register</a>
+    <a href="#admin">Admin</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <div class="theme-toggle-ball" id="themeBall">☀️</div>
+    </button>
+    <a href="#register" class="btn-register">Get Pass</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="particles" id="particles"></div>
+
+  <!-- GLOBE -->
+  <div class="globe-wrapper" style="animation-delay:0.5s">
+    <div class="globe-ring"></div>
+    <div class="globe-ring2"></div>
+    <div class="globe-ring3"></div>
+    <canvas id="globeCanvas" class="globe-canvas" width="280" height="280"></canvas>
+    <div class="globe-dot"></div>
+    <!-- Floating labels -->
+    <div class="ai-float-label" style="top:-20px;left:50%;transform:translateX(-50%);animation-delay:0s">🤖 Machine Learning</div>
+    <div class="ai-float-label" style="bottom:-20px;left:50%;transform:translateX(-50%);animation-delay:-2s">🧠 Deep Learning</div>
+    <div class="ai-float-label" style="left:-120px;top:50%;transform:translateY(-50%);animation-delay:-4s">⚡ GenAI</div>
+    <div class="ai-float-label" style="right:-100px;top:50%;transform:translateY(-50%);animation-delay:-1s">🔬 Research</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>INDIA'S PREMIER AI EVENT 2025</div>
+    <h1 class="hero-title">
+      <span class="line1 glitch" data-text="AICON">AICON</span>
+      <span class="line2">Artificial Intelligence Conference</span>
+    </h1>
+    <p class="hero-subtitle">Two transformative days where AI visionaries, government officials, educators, and innovators converge to shape the future of intelligence.</p>
+    <p class="hero-date">📅 August 29 – 30, 2025 &nbsp;|&nbsp; 📍 Hyderabad, India</p>
+    <div class="hero-ctas">
+      <a href="#register" class="btn-primary">🎟️ Register Now</a>
+      <a href="#agenda" class="btn-secondary">📋 View Agenda</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>EXPLORE</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num" data-target="2000">0</span>
+      <div class="stat-label">Attendees Expected</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="60">0</span>
+      <div class="stat-label">Expert Speakers</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="30">0</span>
+      <div class="stat-label">Sessions & Workshops</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="15">0</span>
+      <div class="stat-label">Govt. Officials</div>
+    </div>
+  </div>
+</div>
+
+<!-- PARTNERS -->
+<div class="partners-bar">
+  <div class="partners-inner">
+    <div class="partners-label">Proudly Supported By</div>
+    <div class="partners-scroll">
+      <div class="partners-track" id="partnerTrack">
+        <div class="partner-item">Ministry of Electronics & IT</div>
+        <div class="partner-item">NASSCOM</div>
+        <div class="partner-item">IIIT Hyderabad</div>
+        <div class="partner-item">IIT Madras</div>
+        <div class="partner-item">NITI Aayog</div>
+        <div class="partner-item">Andhra Pradesh Govt</div>
+        <div class="partner-item">TCS Research</div>
+        <div class="partner-item">Google DeepMind India</div>
+        <div class="partner-item">Adutech.in</div>
+        <div class="partner-item">Microsoft India</div>
+        <div class="partner-item">Ministry of Electronics & IT</div>
+        <div class="partner-item">NASSCOM</div>
+        <div class="partner-item">IIIT Hyderabad</div>
+        <div class="partner-item">IIT Madras</div>
+        <div class="partner-item">NITI Aayog</div>
+        <div class="partner-item">Andhra Pradesh Govt</div>
+        <div class="partner-item">TCS Research</div>
+        <div class="partner-item">Google DeepMind India</div>
+        <div class="partner-item">Adutech.in</div>
+        <div class="partner-item">Microsoft India</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEURAL ANIMATION -->
+<div class="neural-section">
+  <canvas id="neural-canvas"></canvas>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-section">
+  <div class="countdown-inner">
+    <div class="countdown-title">⏱ Event Begins In</div>
+    <div class="countdown-grid">
+      <div class="count-item"><span class="count-num" id="cd-days">00</span><div class="count-label">Days</div></div>
+      <div class="count-item"><span class="count-num" id="cd-hours">00</span><div class="count-label">Hours</div></div>
+      <div class="count-item"><span class="count-num" id="cd-mins">00</span><div class="count-label">Minutes</div></div>
+      <div class="count-item"><span class="count-num" id="cd-secs">00</span><div class="count-label">Seconds</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SHOWCASE -->
+<section class="ai-showcase" id="about">
+  <div class="ai-showcase-inner">
+    <div class="section-label">Why AICON?</div>
+    <h2 class="section-title">The <span>Future of AI</span><br>Starts Here</h2>
+    <p class="section-desc">AICON 2025 brings together the brightest minds in artificial intelligence for an unmatched two-day experience of learning, collaboration, and inspiration.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <span class="ai-icon">🤖</span>
+        <h3>Generative AI</h3>
+        <p>Explore cutting-edge generative models reshaping creative industries, healthcare, and enterprise automation. Live demos from leading AI labs.</p>
+        <span class="ai-card-tag">LLMs • Diffusion • Agents</span>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🧠</span>
+        <h3>Neural Intelligence</h3>
+        <p>Deep dives into brain-inspired computing, neuromorphic chips, and the latest breakthroughs in cognitive AI architecture.</p>
+        <span class="ai-card-tag">Deep Learning • CNN • Transformers</span>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🔬</span>
+        <h3>AI Research</h3>
+        <p>Cutting-edge research presentations from IITs, IIITs, and global institutions pushing the boundaries of what AI can do.</p>
+        <span class="ai-card-tag">Papers • Experiments • Insights</span>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🏛️</span>
+        <h3>Government & Policy</h3>
+        <p>Senior government officials discuss India's AI policy framework, digital public infrastructure, and regulatory roadmap.</p>
+        <span class="ai-card-tag">Policy • Regulation • Governance</span>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🎓</span>
+        <h3>AI in Education</h3>
+        <p>Transforming classrooms with adaptive learning, intelligent tutoring systems, and personalized education at scale.</p>
+        <span class="ai-card-tag">EdTech • Personalization • Skills</span>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🚀</span>
+        <h3>AI Startups</h3>
+        <p>Pitch sessions, demo days, and investor meetups. Where the next generation of AI unicorns gets their wings.</p>
+        <span class="ai-card-tag">Startups • Funding • Demo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" style="background:var(--bg)">
+  <div class="itinerary">
+    <div class="section-label">Programme Schedule</div>
+    <h2 class="section-title">2-Day <span>Itinerary</span></h2>
+    <p class="section-desc">Packed with keynotes, workshops, panels, and networking — every moment is designed to inspire.</p>
+
+    <div class="day-tabs" style="margin-top:3rem">
+      <button class="day-tab active" onclick="switchDay(0)">📅 Day 1 — Aug 29</button>
+      <button class="day-tab" onclick="switchDay(1)">📅 Day 2 — Aug 30</button>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-content active" id="day0">
+      <div class="timeline">
+        <div class="t-item special">
+          <div class="t-time">07:30 AM — 09:00 AM</div>
+          <div class="t-title">Delegate Registration & Welcome Breakfast 🍳</div>
+          <div class="t-desc">Check in, collect your AI-powered badge & QR pass. Network over breakfast with fellow attendees, exhibitors, and speakers.</div>
+        </div>
+        <div class="t-item special">
+          <div class="t-time">09:00 AM — 09:45 AM</div>
+          <div class="t-title">Inaugural Ceremony — Lighting the AI Torch 🔥 <span class="t-badge">GOVT OFFICIAL</span></div>
+          <div class="t-desc">Grand opening by Chief Guest — the Hon. Minister for Electronics & Information Technology, Government of India. Lamp lighting and AICON 2025 flag hoisting.</div>
+          <div><span class="t-speaker">👔 Hon. Minister, MeitY</span></div>
+        </div>
+        <div class="t-item special">
+          <div class="t-time">09:45 AM — 10:30 AM</div>
+          <div class="t-title">Keynote: India's National AI Strategy — Vision 2030 <span class="t-badge">GOVT</span></div>
+          <div class="t-desc">A landmark address by the Principal Secretary, IT Department, Andhra Pradesh — outlining India's ambitious AI roadmap, AIRAWAT supercomputer initiative, and digital inclusion policy.</div>
+          <div><span class="t-speaker">🏛️ Principal Secretary, AP IT Dept.</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">10:30 AM — 11:15 AM</div>
+          <div class="t-title">Keynote: The Age of Agentic AI</div>
+          <div class="t-desc">From reactive chatbots to fully autonomous AI agents — how multi-agent systems are transforming enterprise workflows, research, and daily life.</div>
+          <div><span class="t-speaker">🧑‍💻 Dr. Priya Nair, Google DeepMind India</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:15 AM — 11:45 AM</div>
+          <div class="t-title">☕ Networking Break & AI Demo Exhibition</div>
+          <div class="t-desc">Explore live demos from 20+ AI companies and startups. Try hands-on AI tools. Meet investors and mentors.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:45 AM — 12:45 PM</div>
+          <div class="t-title">Panel: AI & Education — Reimagining Learning for 2050</div>
+          <div class="t-desc">Top educators, EdTech founders, and AI researchers discuss personalized learning paths, AI tutors, and bridging India's skills gap using artificial intelligence.</div>
+          <div><span class="t-speaker">🎓 Adutech.in | IIIT-H | CBSE Board Members</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">12:45 PM — 02:00 PM</div>
+          <div class="t-title">🍽️ Lunch Break & Startup Pitches</div>
+          <div class="t-desc">Enjoy a curated networking lunch. Six AI startups compete in quick-fire pitches for ₹50L in grants and investor introductions.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">02:00 PM — 03:00 PM</div>
+          <div class="t-title">Workshop Stream A: Build with LLMs — From API to Product</div>
+          <div class="t-desc">Hands-on workshop building a production-ready AI app. Bring your laptop. Participants leave with a deployable prototype.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">02:00 PM — 03:00 PM</div>
+          <div class="t-title">Workshop Stream B: AI Ethics & Responsible Deployment</div>
+          <div class="t-desc">Deep-dive into bias detection, fairness metrics, and building AI systems that are safe, explainable, and equitable.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">03:00 PM — 04:00 PM</div>
+          <div class="t-title">Fireside Chat: AI & Governance — Regulating Without Stifling <span class="t-badge">GOVT</span></div>
+          <div class="t-desc">An intimate conversation with the Director General, NASSCOM on how India's regulatory sandbox approach is enabling AI innovation while protecting citizens.</div>
+          <div><span class="t-speaker">🏛️ Director General, NASSCOM</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">04:00 PM — 05:30 PM</div>
+          <div class="t-title">Student Hackathon Kickoff + Educator Showcase 🎓</div>
+          <div class="t-desc">48-hour AI Hackathon begins! Students from 50+ colleges gear up. Parallel: Teacher Innovation Awards celebrating AI-forward educators.</div>
+        </div>
+        <div class="t-item special">
+          <div class="t-time">06:30 PM — 09:30 PM</div>
+          <div class="t-title">Gala Networking Dinner 🌃</div>
+          <div class="t-desc">An unforgettable evening under the stars — connecting India's brightest AI minds over curated cuisine. Live AI art installations and DJ set.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-content" id="day1">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-time">08:30 AM — 09:15 AM</div>
+          <div class="t-title">Morning Mindfulness + Breakfast Networking ☀️</div>
+          <div class="t-desc">Start Day 2 refreshed. Guided meditation session followed by a power breakfast with open seating for organic networking.</div>
+        </div>
+        <div class="t-item special">
+          <div class="t-time">09:15 AM — 10:00 AM</div>
+          <div class="t-title">Keynote: AI & National Security — Opportunities and Obligations <span class="t-badge">GOVT</span></div>
+          <div class="t-desc">A classified-adjacent discussion on AI in defence, cybersecurity and strategic intelligence, delivered by the Special Secretary, Ministry of Defence, Government of India.</div>
+          <div><span class="t-speaker">🏛️ Special Secretary, Ministry of Defence</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">10:00 AM — 11:00 AM</div>
+          <div class="t-title">AI Research Symposium — Breakthroughs from Indian Institutions</div>
+          <div class="t-desc">Research spotlight: IIT Madras presents advances in multilingual AI. IIIT Hyderabad showcases computer vision for agriculture. IISc reveals new quantum-AI hybrid architectures.</div>
+          <div><span class="t-speaker">🔬 IIT Madras | IIIT-H | IISc Bangalore</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:00 AM — 11:30 AM</div>
+          <div class="t-title">☕ Coffee Break & Poster Sessions</div>
+          <div class="t-desc">Browse 40 research posters. Vote for your favourite AI Innovation of the Year. Meet researchers directly.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">11:30 AM — 12:30 PM</div>
+          <div class="t-title">Panel: Future of AI Education in India — Skilling the Next Billion</div>
+          <div class="t-desc">How Adutech.in, SWAYAM, and AI4Bharat are democratizing AI education. Discussion on vernacular AI tools, micro-credentials, and the new digital divide.</div>
+          <div><span class="t-speaker">🌐 adutech.in | Instagram @ad_ucation | AI4Bharat</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">12:30 PM — 02:00 PM</div>
+          <div class="t-title">🏆 Hackathon Judging + Awards Lunch</div>
+          <div class="t-desc">Final presentations from 10 shortlisted hackathon teams. Expert panel selects winners. Awards ceremony over a celebration lunch.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">02:00 PM — 03:00 PM</div>
+          <div class="t-title">Masterclass: AI in Healthcare — Diagnosing the Future</div>
+          <div class="t-desc">Leading oncologists and AI researchers reveal how machine learning is achieving superhuman diagnostic accuracy in radiology, pathology, and genomics.</div>
+          <div><span class="t-speaker">🏥 Dr. Raj Kapoor, Apollo AI Lab</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">03:00 PM — 04:00 PM</div>
+          <div class="t-title">Investor Roundtable: Funding India's AI Ecosystem</div>
+          <div class="t-desc">Top VCs and government grant bodies discuss deal flow, due diligence for AI startups, and emerging opportunities in Tier-2 AI innovation hubs.</div>
+        </div>
+        <div class="t-item special">
+          <div class="t-time">04:00 PM — 05:00 PM</div>
+          <div class="t-title">Closing Ceremony — The AICON Declaration <span class="t-badge">GOVT</span></div>
+          <div class="t-desc">The AICON 2025 collective declaration on ethical AI adoption in India is signed by government representatives and industry leaders. A historic moment for Indian AI.</div>
+          <div><span class="t-speaker">🏛️ Chief Minister's Representative + Industry Leaders</span></div>
+        </div>
+        <div class="t-item">
+          <div class="t-time">05:00 PM — 06:00 PM</div>
+          <div class="t-title">Farewell Networking & Memento Distribution 🎁</div>
+          <div class="t-desc">Collect your AICON 2025 certificate, exclusive merchandise, and connect with new collaborators before heading home inspired.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section class="speakers-section" id="speakers">
+  <div class="speakers-inner">
+    <div class="section-label">Who's Speaking</div>
+    <h2 class="section-title">Meet the <span>Visionaries</span></h2>
+    <p class="section-desc">60+ world-class speakers including senior government officials, AI researchers, educators, and industry leaders.</p>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar">RS</div>
+        <h3>Rahul Sharma</h3>
+        <div class="speaker-role">Minister, MeitY</div>
+        <div class="speaker-org">Govt. of India</div>
+        <div class="govt-badge">🏛️ Government Official</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">PK</div>
+        <h3>Dr. Priya Kumar</h3>
+        <div class="speaker-role">Principal Scientist</div>
+        <div class="speaker-org">Google DeepMind India</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#06d6a0,#0ea5e9)">AM</div>
+        <h3>Aditi Mehrotra</h3>
+        <div class="speaker-role">Chief AI Officer</div>
+        <div class="speaker-org">Infosys AI Labs</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#ff6b6b,#ffd700)">VR</div>
+        <h3>Dr. V. Ramachandran</h3>
+        <div class="speaker-role">Director, IT Dept</div>
+        <div class="speaker-org">Andhra Pradesh Govt</div>
+        <div class="govt-badge">🏛️ Government Official</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">NK</div>
+        <h3>Nandita Krishnan</h3>
+        <div class="speaker-role">Founder & CEO</div>
+        <div class="speaker-org">adutech.in</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6)">SR</div>
+        <h3>Suresh Rao</h3>
+        <div class="speaker-role">Sec. Defence Tech</div>
+        <div class="speaker-org">Ministry of Defence</div>
+        <div class="govt-badge">🏛️ Government Official</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#10b981,#14b8a6)">AP</div>
+        <h3>Prof. Arjun Pillai</h3>
+        <div class="speaker-role">Head, AI Research</div>
+        <div class="speaker-org">IIT Madras</div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar" style="background:linear-gradient(135deg,#f43f5e,#ec4899)">MG</div>
+        <h3>Meera Gupta</h3>
+        <div class="speaker-role">DG, NASSCOM</div>
+        <div class="speaker-org">NASSCOM</div>
+        <div class="govt-badge">🏛️ Government Official</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--bg)">
+  <div class="education-inner">
+    <div class="section-label">AI & Education</div>
+    <h2 class="section-title">Powering India's <span>EdTech Revolution</span></h2>
+    <div class="edu-grid">
+      <div class="edu-visual">
+        <div class="edu-anim">
+          <div class="edu-ring"></div>
+          <div class="edu-ring"></div>
+          <div class="edu-ring"></div>
+          <div class="edu-center">🎓</div>
+        </div>
+        <div class="ai-float-label" style="top:20px;left:20px;position:absolute">📚 Adaptive Learning</div>
+        <div class="ai-float-label" style="bottom:20px;right:20px;position:absolute;animation-delay:-3s">🤖 AI Tutors</div>
+        <div class="ai-float-label" style="bottom:20px;left:20px;position:absolute;animation-delay:-1.5s">🌐 adutech.in</div>
+      </div>
+      <div class="edu-features">
+        <h3 class="section-title" style="font-size:1.8rem;margin-bottom:1.5rem">Education Track at AICON 2025</h3>
+        <div class="edu-feature">
+          <span class="edu-feature-icon">🏫</span>
+          <div>
+            <h4>Smart Classrooms of Tomorrow</h4>
+            <p>Live demonstrations of AI-powered classrooms, real-time comprehension tracking, and automated lesson personalization for diverse learners.</p>
+          </div>
+        </div>
+        <div class="edu-feature">
+          <span class="edu-feature-icon">🌍</span>
+          <div>
+            <h4>Vernacular AI — Learning in Your Language</h4>
+            <p>How AI4Bharat and Adutech.in are building education tools in 22 Indian languages, reaching students in Tier-3 cities and rural areas.</p>
+          </div>
+        </div>
+        <div class="edu-feature">
+          <span class="edu-feature-icon">📊</span>
+          <div>
+            <h4>AI Skilling Initiatives</h4>
+            <p>Government skill development programmes powered by AI — from PMKVY to new-age micro-credential frameworks aligned with industry needs.</p>
+          </div>
+        </div>
+        <div class="edu-feature">
+          <span class="edu-feature-icon">🔗</span>
+          <div>
+            <h4>Connect on Instagram</h4>
+            <p>Follow <strong style="color:var(--accent)">@ad_ucation</strong> on Instagram for live updates, behind-the-scenes content, and educational AI resources from AICON 2025.</p>
+          </div>
+        </div>
+        <a href="https://adutech.in" target="_blank" class="btn-primary" style="display:inline-block;margin-top:0.5rem;width:fit-content">🌐 Visit adutech.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="venue-section" id="venue">
+  <div class="venue-inner">
+    <div class="section-label">Location</div>
+    <h2 class="section-title">The <span>Venue</span></h2>
+    <div class="venue-card">
+      <div class="venue-map">
+        <div class="map-dot" style="top:40%;left:50%"></div>
+        <div class="venue-map-inner">
+          <div class="venue-map-icon">📍</div>
+          <div class="venue-map-loc">HYDERABAD, INDIA</div>
+          <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--text3)">HITEX Exhibition Centre</div>
+        </div>
+        <!-- Grid overlay -->
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.05) 1px,transparent 1px);background-size:30px 30px;pointer-events:none"></div>
+      </div>
+      <div class="venue-info">
+        <h3>HITEX Exhibition Centre</h3>
+        <div class="venue-detail">
+          <span class="venue-detail-icon">📍</span>
+          <div class="venue-detail-text">
+            <h5>Address</h5>
+            <p>HITEX Exhibition Centre, Izzat Nagar, Hitech City, Hyderabad, Telangana 500084</p>
+          </div>
+        </div>
+        <div class="venue-detail">
+          <span class="venue-detail-icon">✈️</span>
+          <div class="venue-detail-text">
+            <h5>Getting There</h5>
+            <p>30 mins from Rajiv Gandhi International Airport. Metro: Hitech City Station (Blue Line)</p>
+          </div>
+        </div>
+        <div class="venue-detail">
+          <span class="venue-detail-icon">🏨</span>
+          <div class="venue-detail-text">
+            <h5>Accommodation</h5>
+            <p>Preferred hotels nearby: ITC Kohenur, Novotel Hyderabad. Special AICON rates available on registration.</p>
+          </div>
+        </div>
+        <div class="venue-detail">
+          <span class="venue-detail-icon">🅿️</span>
+          <div class="venue-detail-text">
+            <h5>Parking & Transport</h5>
+            <p>5000+ car parking on-site. Shuttle service from major hotels. Ola/Uber drop-off zone available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="register" style="background:var(--bg)">
+  <div class="registration-inner">
+    <div class="section-label">Get Your Pass</div>
+    <h2 class="section-title">Register for <span>AICON 2025</span></h2>
+    <p class="section-desc" style="margin:0 auto 2rem;text-align:center">Secure your spot at India's biggest AI summit. All passes include QR-coded entry badge.</p>
+
+    <div class="ticket-types">
+      <div class="ticket-type selected" onclick="selectTicket(this,'standard')">
+        <span class="ticket-price">₹999</span>
+        <div class="ticket-name">Standard Pass</div>
+        <div class="ticket-perks">Both days · All keynotes · Networking dinner</div>
+      </div>
+      <div class="ticket-type" onclick="selectTicket(this,'pro')">
+        <span class="ticket-price">₹2499</span>
+        <div class="ticket-name">Pro Pass</div>
+        <div class="ticket-perks">All of Standard + Workshops · Research Symposium</div>
+      </div>
+      <div class="ticket-type" onclick="selectTicket(this,'vip')">
+        <span class="ticket-price">₹4999</span>
+        <div class="ticket-name">VIP Pass</div>
+        <div class="ticket-perks">All of Pro + Front row · Speaker meet · Gift hamper</div>
+      </div>
+    </div>
+
+    <div class="reg-form-card">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="reg-fname" placeholder="Aarav">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="reg-lname" placeholder="Sharma">
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="reg-email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="reg-phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Organisation</label>
+          <input type="text" id="reg-org" placeholder="Your company / institution">
+        </div>
+        <div class="form-group">
+          <label>Professional Role</label>
+          <select id="reg-role">
+            <option>Select your role</option>
+            <option>Student</option>
+            <option>Researcher / Academic</option>
+            <option>AI / ML Engineer</option>
+            <option>Entrepreneur / Founder</option>
+            <option>Government Official</option>
+            <option>Investor</option>
+            <option>Educator</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label>Area of Interest</label>
+          <select id="reg-interest">
+            <option>Select interest</option>
+            <option>Generative AI</option>
+            <option>AI in Education</option>
+            <option>AI Policy & Governance</option>
+            <option>AI Research</option>
+            <option>AI Startups</option>
+            <option>AI in Healthcare</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="registerAttendee()">🎟️ Complete Registration & Get QR Pass</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="admin-section" id="admin">
+  <div class="admin-inner">
+    <div class="section-label">Organiser Access</div>
+    <h2 class="section-title">Admin <span>Dashboard</span></h2>
+
+    <div class="admin-gate" id="adminGate">
+      <h3>🔐 Admin Login</h3>
+      <div class="form-group" style="margin-bottom:1.2rem">
+        <label>Admin Username</label>
+        <input type="text" id="admin-user" placeholder="admin">
+      </div>
+      <div class="form-group" style="margin-bottom:1.8rem">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-submit" onclick="adminLogin()" style="margin-top:0">Login to Dashboard</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:var(--text3)">Demo: username <strong>admin</strong> / password <strong>aicon2025</strong></p>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('scanner')">📷 QR Scanner</button>
+        <button class="admin-tab" onclick="switchAdminTab('attendees')">📋 Attendees List</button>
+        <button class="admin-tab" onclick="switchAdminTab('stats')">📊 Stats</button>
+      </div>
+
+      <!-- QR SCANNER -->
+      <div class="admin-content active" id="admin-scanner">
+        <div style="text-align:center;margin-bottom:1.5rem">
+          <h3 style="font-family:'Syne',sans-serif;margin-bottom:0.5rem">📷 Scan Attendee QR Code</h3>
+          <p style="color:var(--text2);font-size:0.9rem">Point camera at the attendee's QR code to check them in</p>
+        </div>
+        <div id="scanner-wrap">
+          <video id="scanner-video" autoplay playsinline muted></video>
+          <div class="scanner-overlay">
+            <div class="scan-frame">
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </div>
+        <canvas id="scanner-canvas" style="display:none"></canvas>
+        <div style="text-align:center;margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="startScanner()" style="padding:12px 28px">📷 Start Camera</button>
+          <button class="btn-secondary" onclick="stopScanner()" style="padding:12px 28px">⏹ Stop</button>
+        </div>
+        <div id="scan-result" class="attendee-card" style="display:none"></div>
+      </div>
+
+      <!-- ATTENDEES -->
+      <div class="admin-content" id="admin-attendees">
+        <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+          <h3 style="font-family:'Syne',sans-serif">Registered Attendees</h3>
+          <input type="text" placeholder="🔍 Search by name or email..." oninput="filterTable(this.value)"
+            style="padding:10px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:0.88rem;font-family:'DM Sans',sans-serif;width:260px">
+        </div>
+        <div class="attendees-list">
+          <table id="attendeesTable">
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Role</th><th>Pass Type</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendeesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="admin-content" id="admin-stats">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem;margin-bottom:2rem">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center">
+            <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent" id="stat-total">0</div>
+            <div style="color:var(--text3);font-size:0.8rem;margin-top:4px">Total Registered</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center">
+            <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--accent3)" id="stat-checked">0</div>
+            <div style="color:var(--text3);font-size:0.8rem;margin-top:4px">Checked In</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center">
+            <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--gold)" id="stat-pending">0</div>
+            <div style="color:var(--text3);font-size:0.8rem;margin-top:4px">Awaiting Check-in</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center">
+            <div style="font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:900;color:var(--accent2)" id="stat-vip">0</div>
+            <div style="color:var(--text3);font-size:0.8rem;margin-top:4px">VIP Passes</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+          <h4 style="font-family:'Syne',sans-serif;margin-bottom:1rem">Pass Type Distribution</h4>
+          <div id="passChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AICON 2025</div>
+      <p class="footer-desc">India's premier Artificial Intelligence Conference. Bringing together visionaries, policymakers, educators, and innovators for two days of transformative learning.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://instagram.com/ad_ucation" target="_blank" title="@ad_ucation">📷</a>
+        <a class="social-link" href="https://adutech.in" target="_blank">🌐</a>
+        <a class="social-link" href="#">🐦</a>
+        <a class="social-link" href="#">💼</a>
+        <a class="social-link" href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Event</h4>
+      <ul>
+        <li><a href="#about">About AICON</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#register">Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#education">AI Education</a></li>
+        <li><a href="https://adutech.in" target="_blank">Adutech.in</a></li>
+        <li><a href="https://instagram.com/ad_ucation" target="_blank">@ad_ucation</a></li>
+        <li><a href="#">Sponsors</a></li>
+        <li><a href="#">Media Kit</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@adutech.in">hello@adutech.in</a></li>
+        <li><a href="https://adutech.in" target="_blank">adutech.in</a></li>
+        <li><a href="#">Press Enquiries</a></li>
+        <li><a href="#">Sponsorship</a></li>
+        <li><a href="#admin">Admin Login</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AICON — Powered by <a href="https://adutech.in" target="_blank" style="color:var(--accent)">Adutech.in</a> | <a href="https://instagram.com/ad_ucation" target="_blank" style="color:var(--accent)">@ad_ucation</a></span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- QR Success Modal -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal-box">
+    <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
+    <h2>Registration Successful!</h2>
+    <p style="color:var(--text2);margin-bottom:0.5rem">Welcome to AICON 2025! Your QR pass is ready.</p>
+    <p id="qr-name-display" style="font-family:'Orbitron',sans-serif;color:var(--accent);font-size:0.9rem;letter-spacing:1px"></p>
+    <div class="qr-container" id="qrCode"></div>
+    <p style="font-size:0.8rem;color:var(--text3)">Save this QR code — you'll need it for entry. A confirmation will be emailed to you.</p>
+    <button class="modal-close" onclick="closeModal()">✓ Done</button>
+    <button class="modal-close" onclick="downloadQR()" style="margin-top:0.5rem;background:var(--glow);border-color:var(--border2);color:var(--accent)">⬇ Download QR</button>
+  </div>
+</div>
+
+<!-- Sticky CTA -->
+<a href="#register" class="sticky-cta">🎟️ Register Now</a>
+
+<script>
+// ========== DATA STORE ==========
+let attendees = JSON.parse(localStorage.getItem('aicon_attendees') || '[]');
+let selectedTicket = 'standard';
+let scannerStream = null;
+let scannerInterval = null;
+let currentTheme = 'dark';
+
+// ========== THEME ==========
+function toggleTheme(){
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('themeBall').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+}
+document.getElementById('themeToggle').onclick = toggleTheme;
+
+// ========== MENU ==========
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => a.onclick = () => {
+  document.getElementById('navLinks').classList.remove('open');
+});
+
+// ========== GLOBE ==========
+(function(){
+  const canvas = document.getElementById('globeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, r = 115;
+  let rot = 0, isDragging = false, lastX = 0, speed = 0.004;
+
+  const dots = [];
+  for(let i=0; i<300; i++){
+    const lat = (Math.random() - 0.5) * Math.PI;
+    const lng = Math.random() * Math.PI * 2;
+    dots.push({lat, lng});
+  }
+
+  // Connections (simulated)
+  const connections = [];
+  for(let i=0;i<20;i++){
+    connections.push([
+      Math.floor(Math.random()*dots.length),
+      Math.floor(Math.random()*dots.length)
+    ]);
+  }
+
+  function project(lat, lng){
+    const x = r * Math.cos(lat) * Math.cos(lng + rot);
+    const y = r * Math.sin(lat);
+    const z = r * Math.cos(lat) * Math.sin(lng + rot);
+    return {x: cx + x, y: cy - y, z};
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // Globe base
+    const grad = ctx.createRadialGradient(cx-30,cy-30,10,cx,cy,r);
+    grad.addColorStop(0,'rgba(0,212,255,0.15)');
+    grad.addColorStop(0.5,'rgba(124,58,237,0.08)');
+    grad.addColorStop(1,'rgba(0,0,0,0.3)');
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(0,212,255,0.12)';
+    ctx.lineWidth = 0.5;
+    for(let lat=-80;lat<=80;lat+=20){
+      const la = lat * Math.PI/180;
+      ctx.beginPath();
+      let first = true;
+      for(let lng=0;lng<=360;lng+=5){
+        const {x,y,z} = project(la, lng*Math.PI/180);
+        if(z > 0){
+          if(first){ctx.moveTo(x,y);first=false;}
+          else ctx.lineTo(x,y);
+        } else first = true;
+      }
+      ctx.stroke();
+    }
+    for(let lng=0;lng<360;lng+=20){
+      const lo = lng * Math.PI/180;
+      ctx.beginPath();
+      let first = true;
+      for(let lat=-90;lat<=90;lat+=5){
+        const {x,y,z} = project(lat*Math.PI/180, lo);
+        if(z > 0){
+          if(first){ctx.moveTo(x,y);first=false;}
+          else ctx.lineTo(x,y);
+        } else first = true;
+      }
+      ctx.stroke();
+    }
+
+    // Connection arcs
+    connections.forEach(([a,b]) => {
+      const p1 = project(dots[a].lat, dots[a].lng);
+      const p2 = project(dots[b].lat, dots[b].lng);
+      if(p1.z > 0 && p2.z > 0){
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = 'rgba(0,212,255,0.2)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+    });
+
+    // Dots
+    dots.forEach(d => {
+      const {x,y,z} = project(d.lat, d.lng);
+      if(z > 0){
+        const size = (z/r) * 2.5 + 0.5;
+        const alpha = (z/r) * 0.8 + 0.2;
+        ctx.beginPath();
+        ctx.arc(x,y,size,0,Math.PI*2);
+        ctx.fillStyle = `rgba(0,212,255,${alpha})`;
+        ctx.fill();
+      }
+    });
+
+    // Glow
+    const glow = ctx.createRadialGradient(cx,cy,r*0.7,cx,cy,r);
+    glow.addColorStop(0,'transparent');
+    glow.addColorStop(1,'rgba(0,212,255,0.15)');
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+
+    if(!isDragging) rot += speed;
+    requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('mousedown', e => {isDragging=true;lastX=e.clientX});
+  canvas.addEventListener('touchstart', e => {isDragging=true;lastX=e.touches[0].clientX},{passive:true});
+  window.addEventListener('mouseup', () => isDragging=false);
+  window.addEventListener('touchend', () => isDragging=false);
+  window.addEventListener('mousemove', e => {
+    if(isDragging){rot += (e.clientX-lastX)*0.005;lastX=e.clientX}
+  });
+  window.addEventListener('touchmove', e => {
+    if(isDragging){rot += (e.touches[0].clientX-lastX)*0.005;lastX=e.touches[0].clientX}
+  },{passive:true});
+  draw();
+})();
+
+// ========== NEURAL NET ==========
+(function(){
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let nodes = [], W, H;
+
+  function resize(){
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W;
+    canvas.height = H;
+    nodes = [];
+    for(let i=0;i<80;i++){
+      nodes.push({
+        x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,
+        size:Math.random()*3+1
+      });
+    }
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Connections
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          const alpha=(1-d/120)*0.4;
+          const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x,nodes[i].y);
+          ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.strokeStyle = isDark ? `rgba(0,212,255,${alpha})` : `rgba(0,100,200,${alpha})`;
+          ctx.lineWidth=0.8;
+          ctx.stroke();
+        }
+      }
+    }
+    // Nodes
+    nodes.forEach(n=>{
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.size,0,Math.PI*2);
+      ctx.fillStyle = isDark ? 'rgba(0,212,255,0.8)' : 'rgba(0,100,200,0.7)';
+      ctx.fill();
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W)n.vx*=-1;
+      if(n.y<0||n.y>H)n.vy*=-1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ========== PARTICLES ==========
+(function(){
+  const container = document.getElementById('particles');
+  for(let i=0;i<15;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*6+2;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*15+10}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ========== COUNTDOWN ==========
+function updateCountdown(){
+  const target = new Date('2025-08-29T09:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if(diff <= 0){
+    document.getElementById('cd-days').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ========== COUNTER ANIMATION ==========
+function animateCount(el, target){
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(()=>{
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current) + (target >= 1000 ? '+' : '+');
+    if(current >= target) clearInterval(timer);
+  }, 30);
+}
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      document.querySelectorAll('[data-target]').forEach(el => {
+        animateCount(el, parseInt(el.dataset.target));
+      });
+      observer.disconnect();
+    }
+  });
+});
+const statsEl = document.querySelector('.stats-bar');
+if(statsEl) observer.observe(statsEl);
+
+// ========== ITINERARY TABS ==========
+function switchDay(idx){
+  document.querySelectorAll('.day-tab').forEach((t,i)=>{
+    t.classList.toggle('active',i===idx);
+  });
+  document.querySelectorAll('.day-content').forEach((c,i)=>{
+    c.classList.toggle('active',i===idx);
+  });
+}
+
+// ========== TICKET SELECTION ==========
+function selectTicket(el, type){
+  document.querySelectorAll('.ticket-type').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTicket = type;
+}
+
+// ========== REGISTRATION ==========
+function registerAttendee(){
+  const fname = document.getElementById('reg-fname').value.trim();
+  const lname = document.getElementById('reg-lname').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const org = document.getElementById('reg-org').value.trim();
+  const role = document.getElementById('reg-role').value;
+  const interest = document.getElementById('reg-interest').value;
+
+  if(!fname||!lname||!email||!phone){
+    alert('Please fill in all required fields.');
+    return;
+  }
+  if(!/\S+@\S+\.\S+/.test(email)){alert('Please enter a valid email.');return;}
+
+  const id = 'AICON-' + Date.now().toString(36).toUpperCase();
+  const attendee = {
+    id, name: fname+' '+lname, email, phone, org, role, interest,
+    pass: selectedTicket, checkedIn: false,
+    time: new Date().toLocaleString('en-IN')
+  };
+  attendees.push(attendee);
+  localStorage.setItem('aicon_attendees', JSON.stringify(attendees));
+
+  // Generate QR
+  document.getElementById('qrCode').innerHTML = '';
+  new QRCode(document.getElementById('qrCode'), {
+    text: JSON.stringify({id, name:attendee.name, email, pass:selectedTicket}),
+    width:180, height:180,
+    colorDark:'#000000', colorLight:'#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  document.getElementById('qr-name-display').textContent = `ID: ${id} — ${fname} ${lname}`;
+  document.getElementById('qrModal').classList.add('active');
+  updateAdminStats();
+  renderAttendeesTable();
+
+  // Reset form
+  ['reg-fname','reg-lname','reg-email','reg-phone','reg-org'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+}
+
+function closeModal(){
+  document.getElementById('qrModal').classList.remove('active');
+}
+document.getElementById('qrModal').addEventListener('click', e => {
+  if(e.target === document.getElementById('qrModal')) closeModal();
+});
+
+function downloadQR(){
+  const qrImg = document.querySelector('#qrCode img') || document.querySelector('#qrCode canvas');
+  if(!qrImg) return;
+  const a = document.createElement('a');
+  a.download = 'AICON-2025-Pass.png';
+  a.href = qrImg.src || qrImg.toDataURL();
+  a.click();
+}
+
+// ========== ADMIN ==========
+function adminLogin(){
+  const user = document.getElementById('admin-user').value;
+  const pass = document.getElementById('admin-pass').value;
+  if(user === 'admin' && pass === 'aicon2025'){
+    document.getElementById('adminGate').style.display = 'none';
+    document.getElementById('adminPanel').classList.add('active');
+    renderAttendeesTable();
+    updateAdminStats();
+  } else {
+    alert('Invalid credentials. Try admin / aicon2025');
+  }
+}
+
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach((t,i) => {
+    t.classList.toggle('active', t.textContent.toLowerCase().includes(tab.substring(0,3)));
+  });
+  document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('admin-'+tab).classList.add('active');
+}
+
+function renderAttendeesTable(){
+  const body = document.getElementById('attendeesBody');
+  if(!body) return;
+  body.innerHTML = attendees.map(a => `
+    <tr>
+      <td><strong>${a.name}</strong><br><span style="color:var(--text3);font-size:0.78rem">${a.id}</span></td>
+      <td>${a.email}</td>
+      <td style="color:var(--text2)">${a.role || '—'}</td>
+      <td><span style="text-transform:capitalize;color:var(--accent)">${a.pass}</span></td>
+      <td><span class="status-badge ${a.checkedIn ? 'status-checked' : 'status-pending'}">${a.checkedIn ? '✓ Checked In' : 'Pending'}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:2rem">No attendees yet</td></tr>';
+}
+
+function filterTable(query){
+  const rows = document.querySelectorAll('#attendeesBody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(query.toLowerCase()) ? '' : 'none';
+  });
+}
+
+function updateAdminStats(){
+  const total = attendees.length;
+  const checked = attendees.filter(a=>a.checkedIn).length;
+  const vip = attendees.filter(a=>a.pass==='vip').length;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-checked').textContent = checked;
+  document.getElementById('stat-pending').textContent = total - checked;
+  document.getElementById('stat-vip').textContent = vip;
+
+  // Pass chart
+  const std = attendees.filter(a=>a.pass==='standard').length;
+  const pro = attendees.filter(a=>a.pass==='pro').length;
+  const chart = document.getElementById('passChart');
+  if(chart){
+    chart.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:0.8rem">
+        ${barRow('Standard','var(--accent)',std,total)}
+        ${barRow('Pro','var(--accent2)',pro,total)}
+        ${barRow('VIP','var(--gold)',vip,total)}
+      </div>
+    `;
+  }
+}
+
+function barRow(label, color, val, total){
+  const pct = total ? Math.round(val/total*100) : 0;
+  return `
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px">
+        <span>${label}</span><span style="color:${color}">${val} (${pct}%)</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:50px;height:8px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${color};border-radius:50px;transition:width 0.6s"></div>
+      </div>
+    </div>
+  `;
+}
+
+// ========== QR SCANNER ==========
+async function startScanner(){
+  try{
+    scannerStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const video = document.getElementById('scanner-video');
+    video.srcObject = scannerStream;
+    video.play();
+    const canvas = document.getElementById('scanner-canvas');
+    const sctx = canvas.getContext('2d');
+    scannerInterval = setInterval(()=>{
+      if(video.readyState === video.HAVE_ENOUGH_DATA){
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        sctx.drawImage(video,0,0);
+        const imageData = sctx.getImageData(0,0,canvas.width,canvas.height);
+        const code = jsQR(imageData.data, imageData.width, imageData.height);
+        if(code){
+          try{
+            const data = JSON.parse(code.data);
+            showScanResult(data);
+          } catch(e){
+            showScanResult({id:code.data, name:'Unknown', email:'N/A', pass:'N/A'});
+          }
+        }
+      }
+    }, 300);
+  } catch(e){
+    alert('Camera access denied or unavailable. Please allow camera permissions.');
+  }
+}
+
+function stopScanner(){
+  if(scannerStream) scannerStream.getTracks().forEach(t=>t.stop());
+  if(scannerInterval) clearInterval(scannerInterval);
+  scannerStream = null;
+}
+
+function showScanResult(data){
+  stopScanner();
+  // Find in attendees
+  const att = attendees.find(a => a.id === data.id || a.email === data.email);
+  const resultDiv = document.getElementById('scan-result');
+  resultDiv.style.display = 'block';
+
+  if(att){
+    resultDiv.innerHTML = `
+      <h3>✅ Attendee Found</h3>
+      <div class="att-row"><span class="att-label">Name</span><span class="att-value">${att.name}</span></div>
+      <div class="att-row"><span class="att-label">Booking ID</span><span class="att-value" style="color:var(--accent)">${att.id}</span></div>
+      <div class="att-row"><span class="att-label">Email</span><span class="att-value">${att.email}</span></div>
+      <div class="att-row"><span class="att-label">Phone</span><span class="att-value">${att.phone}</span></div>
+      <div class="att-row"><span class="att-label">Organisation</span><span class="att-value">${att.org || '—'}</span></div>
+      <div class="att-row"><span class="att-label">Pass Type</span><span class="att-value" style="text-transform:capitalize;color:var(--accent)">${att.pass}</span></div>
+      <div class="att-row"><span class="att-label">Registered</span><span class="att-value">${att.time}</span></div>
+      <div class="att-row"><span class="att-label">Status</span><span class="att-value"><span class="status-badge ${att.checkedIn ? 'status-checked' : 'status-pending'}">${att.checkedIn ? '✓ Already Checked In' : 'Not Yet Checked In'}</span></span></div>
+      ${!att.checkedIn ? `<button class="check-btn" onclick="checkIn('${att.id}')">✅ Confirm Check-In</button>` : '<div style="text-align:center;margin-top:1rem;color:var(--accent3);font-weight:600">✓ Entry Already Granted</div>'}
+    `;
+  } else {
+    resultDiv.innerHTML = `
+      <h3 style="color:var(--accent4)">⚠️ QR Data</h3>
+      <div class="att-row"><span class="att-label">ID</span><span class="att-value">${data.id || '—'}</span></div>
+      <div class="att-row"><span class="att-label">Name</span><span class="att-value">${data.name || '—'}</span></div>
+      <div class="att-row"><span class="att-label">Email</span><span class="att-value">${data.email || '—'}</span></div>
+      <div class="att-row"><span class="att-label">Pass</span><span class="att-value">${data.pass || '—'}</span></div>
+      <div style="margin-top:1rem;padding:1rem;background:rgba(255,107,107,0.1);border-radius:10px;border:1px solid rgba(255,107,107,0.3);color:var(--accent4);font-size:0.88rem">
+        ⚠️ This attendee is not found in the registration database. Please verify manually.
+      </div>
+    `;
+  }
+  renderAttendeesTable();
+  updateAdminStats();
+}
+
+function checkIn(id){
+  const idx = attendees.findIndex(a => a.id === id);
+  if(idx !== -1){
+    attendees[idx].checkedIn = true;
+    localStorage.setItem('aicon_attendees', JSON.stringify(attendees));
+    renderAttendeesTable();
+    updateAdminStats();
+    showScanResult(attendees[idx]);
+  }
+}
+
+// ========== SCROLL ANIMATIONS ==========
+const fadeEls = document.querySelectorAll('.ai-card, .speaker-card, .edu-feature, .t-item');
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>{
+        e.target.style.opacity='1';
+        e.target.style.transform='translateY(0)';
+      }, (i%4)*100);
+      fadeObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+fadeEls.forEach(el => {
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  fadeObserver.observe(el);
+});
+
+// ========== INIT ==========
+updateAdminStats();
+</script>
+</body>
+</html>
